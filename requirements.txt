@@ -1,0 +1,7 @@
+Flask
+deepface
+google-generativeai
+opencv-python-headless
+pillow
+matplotlib
+gunicorn
