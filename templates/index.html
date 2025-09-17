@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emotion Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Emotion Detection</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" required>
+            <button type="submit">Detect Emotions</button>
+        </form>
+
+        {% if output_image %}
+            <h2>Processed Image:</h2>
+            <img src="{{ url_for('static', filename='uploads/' + output_image.split('/')[-1]) }}" alt="Output Image">
+        {% endif %}
+
+        {% if overall_emotion %}
+            <h2>Overall Image Emotion: <span class="overall">{{ overall_emotion }}</span></h2>
+        {% endif %}
+
+        {% if predictions %}
+            <h3>Detected Entities:</h3>
+            <div class="cards">
+                {% for entity in predictions %}
+                    <div class="card">
+                        <h4>{{ entity.Entity }}</h4>
+                        <p>Emotion: {{ entity.Emotion }}</p>
+                        <p>Intensity: {{ entity.Intensity }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
